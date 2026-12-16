@@ -23,12 +23,12 @@ app.get("/phones", (req, res) => {
   }
 
   if (brand) {
-    const phone = db.prepare("SELECT * FROM phones").all();
-    return res.status(200).json(phone);
+    const phone = db.prepare("SELECT * FROM phones WHERE brand = ?");
+    const result = phone.all(brand);
+    return res.status(200).json(result);
   }
-  const phone = db.prepare("SELECT * FROM phones WHERE brand = ?");
-  const result = phone.all(newReq);
-  return res.status(200).json(result);
+  const phone = db.prepare("SELECT * FROM phones").all();
+  return res.status(200).json(phone);
 });
 
 app.get("/phones/:id", (req, res) => {
